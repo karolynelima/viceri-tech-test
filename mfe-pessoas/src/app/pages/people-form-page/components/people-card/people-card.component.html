@@ -1,0 +1,37 @@
+<div class="people-card">
+  <p-card class="people-card__card">
+    <ng-template pTemplate="header">
+      <div class="people-card__header">
+        <div class="people-card__avatar">
+          <img [src]="avatarUrl" alt="Avatar" />
+        </div>
+        <div class="people-card__identity">
+          <div class="people-card__name">{{ person.nome || 'Nome não informado' }}</div>
+          <div class="people-card__school" *ngIf="person.escolaName && person.escolaName !== '...'">
+            <i class="pi pi-building"></i>
+            <span>{{ person.escolaName }}</span>
+          </div>
+        </div>
+      </div>
+    </ng-template>
+
+    <div class="people-card__body">
+      <div class="people-card__row">
+        <i class="pi pi-id-card"></i>
+        <span>{{ person.cpf || 'CPF não informado' }}</span>
+      </div>
+      <div class="people-card__row">
+        <i class="pi pi-envelope"></i>
+        <span>{{ person.email || 'E-mail não informado' }}</span>
+      </div>
+      <div class="people-card__row">
+        <i class="pi pi-phone"></i>
+        <span>{{ person.celular || person.telefone || 'Contato não informado' }}</span>
+      </div>
+      <div class="people-card__row">
+        <i class="pi pi-map-marker"></i>
+        <span>{{ person.getEnderecoFormatado() }}</span>
+      </div>
+    </div>
+  </p-card>
+</div>

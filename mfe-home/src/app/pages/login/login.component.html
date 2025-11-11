@@ -1,0 +1,75 @@
+<app-login-form
+  (esqueciSenha)="showEsqueciSenha()"
+  (mfaRequired)="onMfaRequired($event)"
+></app-login-form>
+
+<!-- Diálogo: Recuperar senha (fake) -->
+<p-dialog
+  [(visible)]="esqueciSenhaVisible"
+  [modal]="true"
+  header="Recuperar senha"
+  [style]="{ width: '420px' }"
+>
+  <div class="form-group">
+    <label class="form-label" for="resetEmail">E-mail: </label>
+    <input
+      id="resetEmail"
+      type="email"
+      [(ngModel)]="resetEmail"
+      class="form-input"
+      placeholder="seu@email.com"
+    />
+  </div>
+  <ng-template pTemplate="footer">
+    <button
+      pButton
+      type="button"
+      label="Cancelar"
+      class="p-button-text"
+      (click)="onCloseReset()"
+    ></button>
+    <button
+      pButton
+      type="button"
+      label="Enviar"
+      (click)="submitReset()"
+      [disabled]="resetLoading || !resetEmail"
+    ></button>
+  </ng-template>
+  <p *ngIf="resetLoading">Enviando…</p>
+  <small
+    >Simulação: apenas um aviso de que enviamos o e-mail.</small
+  >
+</p-dialog>
+
+<!-- Diálogo: MFA (fake) -->
+<p-dialog
+  [(visible)]="mfaVisible"
+  [modal]="true"
+  header="Verificação em duas etapas"
+  [style]="{ width: '420px' }"
+>
+  <p>Enviamos um código de 6 dígitos para {{ emailMfa || "seu e-mail" }}.</p>
+  <div class="form-group">
+    <label class="form-label" for="otp">Código</label>
+    <input
+      id="otp"
+      type="text"
+      maxlength="6"
+      class="form-input"
+      [(ngModel)]="otpCode"
+      placeholder="123456"
+    />
+  </div>
+  <ng-template pTemplate="footer">
+    <button
+      pButton
+      type="button"
+      label="Validar"
+      (click)="confirmOtp()"
+      [disabled]="otpLoading || otpCode.length !== 6"
+    ></button>
+  </ng-template>
+  <p *ngIf="otpLoading">Validando…</p>
+  <small>Simulação: código correto é 123456.</small>
+</p-dialog>

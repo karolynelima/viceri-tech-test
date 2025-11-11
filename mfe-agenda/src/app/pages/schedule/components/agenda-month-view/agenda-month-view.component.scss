@@ -1,0 +1,70 @@
+.month-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  grid-auto-rows: minmax(82px, 1fr);
+  gap: 6px;
+  font-size: .7rem;
+  height: 100%;
+  padding-bottom: .5rem;
+}
+
+/* header dos dias da semana */
+.dow {
+  font-weight: 600;
+  font-size: .65rem;
+  opacity: .8;
+  text-align: center;
+  padding: 6px 0 4px;
+  color: #475569;
+}
+
+.day {
+  min-height: 82px;
+  background: var(--card-bg);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  padding: 4px 5px 3px;
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+  transition: background .15s, box-shadow .15s, border-color .15s;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+}
+
+.day.out-month {
+  background: var(--color-bg-light);
+  color: #64748b;
+  opacity: .75;
+}
+
+.day.today {
+  border-color: var(--primary-color, var(--color-primary));
+  box-shadow: 0 0 0 2px var(--primary-color, var(--color-primary)) inset, 0 0 0 3px rgba(99,102,241,0.25);
+}
+
+.day:hover {
+  background: #f8faff;
+  border-color: rgba(99,102,241,0.4);
+}
+
+.day__number {
+  font-weight: 600;
+  font-size: .55rem;
+  opacity: .85;
+  letter-spacing: .5px;
+  color: var(--color-text, #334155);
+}
+
+.pill {
+  background: var(--primary-gradient);
+  color: #fff;
+  border-radius: 6px;
+  padding: 2px 6px;
+  margin: 2px 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 500;
+  font-size: .55rem;
+  box-shadow: 0 2px 6px rgba(139,108,255,0.18);
+}

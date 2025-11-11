@@ -1,0 +1,33 @@
+<p-table
+  [value]="hours"
+  [scrollable]="true"
+  [showGridlines]="true"
+  scrollHeight="flex"
+  aria-label="Agenda semanal"
+>
+  <ng-template pTemplate="header">
+    <tr>
+      <th scope="col" style="width: 60px">Hora</th>
+      <th *ngFor="let i of dayIndexes" scope="col">
+        {{ weekDays[i] }}<br />
+        <small *ngIf="monthWeekDays[i]">{{ monthWeekDays[i] }}</small>
+      </th>
+    </tr>
+  </ng-template>
+
+  <ng-template pTemplate="body" let-hour>
+    <tr>
+      <td scope="row">{{ hour.hour }}:00</td>
+      <td *ngFor="let dayIndex of dayIndexes"
+          tabindex="0"
+          role="button"
+          [attr.aria-label]="'Horário ' + hour.hour + ' horas, ' + weekDays[dayIndex] + (monthWeekDays[dayIndex] ? ', dia ' + monthWeekDays[dayIndex] : '')"
+          (keydown.enter)="onCellKeyActivate(dayIndex, hour.hour)"
+          (keydown.space)="onCellKeyActivate(dayIndex, hour.hour)">
+        <ng-container *ngIf="getEvento(hour.hour, dayIndex) as evento">
+          <agenda-event-card [evento]="evento" />
+        </ng-container>
+      </td>
+    </tr>
+  </ng-template>
+</p-table>

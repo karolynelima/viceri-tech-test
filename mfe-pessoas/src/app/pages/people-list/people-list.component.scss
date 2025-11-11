@@ -1,0 +1,13 @@
+@use 'sass:color';
+
+.people-list-page { display:flex; flex-direction:column; gap:1rem; padding:1rem; }
+.people-list-page__header { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:1rem; border-bottom:1px solid var(--color-border,#e5e7eb); padding-bottom:.75rem; }
+.intro h1 { font-size:1.5rem; font-weight:700; margin:0; }
+.intro .subtitle { margin:.25rem 0 0; font-size:.85rem; color: var(--text-subtle,#555); }
+.actions .add-btn { box-shadow:0 4px 12px rgba(0,0,0,.08); }
+
+@media (max-width: 640px){
+	.people-list-page { padding:.75rem .75rem 1rem; }
+	.intro h1 { font-size:1.25rem; }
+	.people-list-page__header { align-items:center; }
+}

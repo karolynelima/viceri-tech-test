@@ -1,0 +1,16 @@
+<div class="header">
+  <div class="left">
+    <span class="month-label">{{ monthYearLabel }}</span>
+    <p-dropdown
+      [options]="viewOptions"
+      [(ngModel)]="currentView"
+      optionLabel="label"
+      (onChange)="onChangeView($event.value)"
+    />
+  </div>
+  <div class="spacer"></div>
+  <div class="actions">
+    <p-button icon="pi pi-search" [rounded]="true" [raised]="true" severity="secondary" />
+    <p-button label="Adicionar Evento" icon="pi pi-plus" severity="info" (onClick)="openCreate.emit()" />
+  </div>
+</div>

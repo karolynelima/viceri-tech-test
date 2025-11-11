@@ -1,0 +1,225 @@
+// Layout principal da página de agenda usando CSS Grid
+.schedule {
+  --sidebar-width: 300px;
+  display: grid;
+  grid-template-areas:
+    'sidebar header'
+    'sidebar content';
+  grid-template-columns: var(--sidebar-width) 1fr;
+  /* header com altura automática para suportar várias linhas no mobile */
+  grid-template-rows: auto 1fr;
+  height: 100vh;
+  background: var(--surface-ground, transparent);
+  width: 100%;
+}
+
+.schedule__sidebar {
+  grid-area: sidebar;
+  min-width: 240px;
+  overflow-y: auto;
+  border-right: 1px solid var(--color-border);
+  background: var(--card-bg);
+  color: var(--app-text);
+}
+
+.schedule__header {
+  grid-area: header;
+  display: flex;
+  align-items: center;
+  padding: 0.5rem 1rem;
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-bg-light);
+  color: var(--app-text);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.schedule__content {
+  grid-area: content;
+  overflow: auto;
+  padding: 0.5rem 1rem 1.25rem;
+  background: var(--app-bg-gradient);
+  /* Altura agora é definida pela grid (1fr), sem depender de variável fixa */
+  height: auto;
+  color: var(--app-text);
+}
+
+// Ajustes responsivos
+@media (max-width: 1024px) {
+  .schedule {
+    --sidebar-width: 300px;
+  }
+}
+
+@media (max-width: 840px) {
+  .schedule {
+    grid-template-areas:
+      'header header'
+      'content content';
+    grid-template-columns: 1fr;
+  }
+  .schedule__sidebar {
+    position: fixed;
+    left: 0;
+    top: var(--app-header-height, 0px);
+    bottom: 0;
+    height: auto;
+    width: var(--sidebar-width);
+    max-width: 80vw;
+    transform: translateX(-100%);
+    transition: transform 0.2s ease-in-out;
+    z-index: 20;
+  }
+  .schedule__sidebar.is-open {
+    transform: translateX(0);
+  }
+  .schedule__content {
+    padding-top: 0.5rem;
+  }
+}
+
+/* Classe aplicada via binding para ajustes adicionais mobile */
+.schedule.is-mobile .schedule__header {
+  padding: 0.25rem 0.75rem;
+}
+.schedule.is-mobile .schedule__content {
+  padding: 0.25rem 0.5rem 1rem;
+}
+
+/* Backdrop para sidebar mobile */
+.sidebar-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.35);
+  z-index: 10;
+}
+
+/* Mobile header custom layout */
+.mobile-header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  width: 100%;
+}
+.mobile-header__top {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.mobile-header__month {
+  font-weight: 600;
+  font-size: 1rem;
+}
+.mobile-header__week {
+  display: flex;
+  gap: 0.5rem;
+  overflow-x: auto;
+  padding: 0.25rem 0;
+}
+.mobile-header__week::-webkit-scrollbar {
+  height: 6px;
+}
+.mobile-header__week::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 3px;
+}
+
+.mobile-header__search {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.mobile-header__search input {
+  width: 100%;
+  padding: 0.5rem 2rem 0.5rem 0.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: var(--surface-50, #f9fafb);
+  font-size: 0.75rem;
+}
+.mobile-header__search i {
+  position: absolute;
+  right: 0.75rem;
+  color: var(--text-subtle, #666);
+  font-size: 0.9rem;
+}
+
+.pill {
+  position: relative;
+}
+.pill__badge {
+  position: absolute;
+  top: 2px;
+  right: 6px;
+  background: var(--primary-color, #5b21b6);
+  color: #fff;
+  font-size: 0.55rem;
+  font-weight: 600;
+  padding: 1px 5px;
+  border-radius: 10px;
+  line-height: 1;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.7);
+}
+
+.pill {
+  min-width: 48px;
+  background: var(--surface-50, #f9fafb);
+  border: 1px solid var(--color-border);
+  border-radius: 24px;
+  padding: 0.4rem 0.4rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.65rem;
+  color: var(--app-text);
+  cursor: pointer;
+  transition: 0.15s;
+  position: relative;
+}
+.pill.active {
+  background: var(--primary-color, #5b21b6);
+  color: #fff;
+  box-shadow: 0 0 0 2px rgba(91, 33, 182, 0.25);
+}
+.pill.out-month {
+  opacity: 0.35;
+  pointer-events: none;
+}
+.pill:hover {
+  background: var(--surface-100, #f3f4f6);
+}
+.pill__dow {
+  font-weight: 500;
+}
+.pill__day {
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1;
+}
+
+/* Floating action button */
+.fab {
+  position: fixed;
+  bottom: 1rem;
+  right: 1rem;
+  z-index: 30;
+  border-radius: 999px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+  font-size: 0.75rem;
+}
+.fab.p-button {
+  padding: 0.75rem 1rem;
+}
+.fab .p-button-label {
+  display: none;
+}
+@media (min-width: 480px) {
+  .fab .p-button-label {
+    display: inline;
+  }
+}
+
+// Suporte tema escuro/claro simples utilizando data-theme se aplicado
+/* Remoção de estilos dark; força visual claro consistente com home/login */

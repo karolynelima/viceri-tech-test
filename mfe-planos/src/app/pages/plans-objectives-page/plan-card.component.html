@@ -1,0 +1,15 @@
+<div class="plan-card" *ngIf="plan">
+  <div class="plan-card__header">
+    <h2 class="plan-card__title">{{ plan?.titulo || 'Plano sem título' }}</h2>
+  </div>
+  <div class="plan-card__body">
+    <div class="plan-card__detail"><strong>Descrição:</strong> {{ plan?.descricao || '-' }}</div>
+    <div class="plan-card__detail"><strong>Período:</strong> {{ plan?.dataInicio || '-' }} - {{ plan?.dataFim || '-' }}</div>
+    <div class="plan-card__detail"><strong>Status:</strong> {{ plan.status || '-' }}</div>
+    <div class="plan-card__detail"><strong>Objetivos:</strong> {{ objectivesCount }}</div>
+    <div class="plan-card__detail"><strong>Problemas:</strong> {{ problemsCount }}</div>
+    <div class="plan-card__detail"><strong>Ações:</strong> {{ actionsCount }}</div>
+  </div>
+</div>
+
+

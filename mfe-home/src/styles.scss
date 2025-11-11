@@ -1,0 +1,29 @@
+/* Forçar visual claro para o MFE home quando o preset Aura estiver ativo */
+:root {
+	--app-bg: #ffffff;
+	--app-text: #111827;
+	--card-bg: #ffffff;
+}
+
+html, body {
+	background: var(--app-bg-gradient, linear-gradient(135deg, #f5f3ff 0%, #ffe9f0 100%)) !important;
+	color: var(--app-text) !important;
+	margin: 0;
+	padding: 0;
+	min-height: 100vh;
+}
+
+/* Forçar esquema claro também neste MFE */
+:root, html, body { color-scheme: light !important; }
+
+.p-card, .p-panel, .p-menubar, .p-dataview, .p-chart, .p-table {
+	background: var(--card-bg) !important;
+	color: var(--app-text) !important;
+	border-color: rgba(0,0,0,0.06) !important;
+}
+
+.p-menubar { background: #f8fafc !important; color: var(--app-text) !important; }
+
+/* Evitar blocos muito escuros do preset */
+[class*="surface"], .surface-900, .surface-950 { background: transparent !important; }
+

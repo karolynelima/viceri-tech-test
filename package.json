@@ -1,0 +1,33 @@
+{
+  "name": "mfes-unificado",
+  "version": "1.0.0",
+  "description": "Projeto unificado contendo todos os MFEs em Angular 18",
+  "scripts": {
+    "serve:host-shell": "cd host-shell && npx ng serve --port 4200",
+    "serve:mfe-home": "cd mfe-home && npx ng serve --port 4201",
+    "serve:mfe-pessoas": "cd mfe-pessoas && npx ng serve --port 4202",
+    "serve:mfe-agenda": "cd mfe-agenda && npx ng serve --port 4203",
+    "serve:mfe-planos": "cd mfe-planos && npx ng serve --port 4204",
+    "serve:mfe-shared": "cd mfe-shared && npx ng serve --port 4300",
+    "serve-all": "npm-run-all --parallel serve:host-shell serve:mfe-home serve:mfe-pessoas serve:mfe-agenda serve:mfe-planos serve:mfe-shared",
+    "install:host-shell": "cd host-shell && npm install",
+    "install:mfe-home": "cd mfe-home && npm install",
+    "install:mfe-pessoas": "cd mfe-pessoas && npm install",
+    "install:mfe-agenda": "cd mfe-agenda && npm install",
+    "install:mfe-planos": "cd mfe-planos && npm install",
+    "install:mfe-shared": "cd mfe-shared && npm install",
+    "install-all": "npm-run-all --serial install:host-shell echo:host-shell install:mfe-home echo:mfe-home install:mfe-pessoas echo:mfe-pessoas install:mfe-agenda echo:mfe-agenda install:mfe-planos echo:mfe-planos install:mfe-shared echo:mfe-shared echo:done",
+    "echo:host-shell": "echo ✅ host-shell instalado!",
+    "echo:mfe-home": "echo ✅ mfe-home instalado!",
+    "echo:mfe-pessoas": "echo ✅ mfe-pessoas instalado!",
+    "echo:mfe-agenda": "echo ✅ mfe-agenda instalado!",
+    "echo:mfe-planos": "echo ✅ mfe-planos instalado!",
+    "echo:mfe-shared": "echo ✅ mfe-shared instalado!",
+    "echo:done": "echo 🎯 Todas instalações terminaram!"
+  },
+  "devDependencies": {
+    "npm-run-all": "^4.1.5"
+  },
+  "author": "Rafael Scobino da Costa Baltar",
+  "license": "MIT"
+}

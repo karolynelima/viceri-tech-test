@@ -1,0 +1,25 @@
+.plan-card {
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.plan-card__header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem 1.25rem;
+  background: linear-gradient(90deg, var(--color-primary), var(--color-primary-dark));
+  color: #fff;
+}
+
+.plan-card__title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+.plan-card__body { padding: 1rem 1.25rem; font-size: 0.9rem; }
+.plan-card__detail { margin-bottom: 0.5rem; line-height: 1.4; }
+.plan-card__detail:last-child { margin-bottom: 0; }

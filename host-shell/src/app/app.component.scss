@@ -1,0 +1,35 @@
+/* App Component - Layout com Header Fixed */
+
+:host {
+  display: block;
+  width: 100%;
+}
+
+::ng-deep router-outlet {
+  display: block;
+  position: relative;
+  z-index: 1;
+  width: 100%;
+}
+
+::ng-deep app-root {
+  width: 100%;
+}
+
+/* Ajustes específicos para o container principal no desktop */
+.app-container {
+  box-sizing: border-box;
+  /* Garantir que conteúdo não encoste nas bordas em telas grandes */
+  padding-bottom: 2rem;
+}
+
+@media (max-width: 840px) {
+  .app-container {
+    /* Em mobile deixamos mais fluido, podendo ajustar se necessário */
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+}
+
+
+

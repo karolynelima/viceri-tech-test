@@ -1,0 +1,71 @@
+<div class="schedule" [class.is-mobile]="isMobile">
+  <p-toast position="top-right" />
+  <aside class="schedule__sidebar" [class.is-open]="sidebarOpen">
+    <agenda-sidebar
+      [todayEvents]="todayEvents"
+      [tomorrowEvents]="tomorrowEvents"
+    />
+  </aside>
+
+  <header class="schedule__header">
+    <ng-container *ngIf="isMobile; else desktopHeader">
+      <div class="mobile-header">
+        <div class="mobile-header__top">
+          <button pButton class="p-button-text p-button-sm mr-2" icon="pi pi-bars" (click)="toggleSidebar()" aria-label="Abrir menu"></button>
+          <div class="mobile-header__month" aria-label="Mês atual">{{ month | date: 'MMMM yyyy' }}</div>
+        </div>
+        <div class="mobile-header__search">
+          <input type="text" [value]="searchTermSig()" (input)="onSearchChange($any($event.target).value)" placeholder="Buscar eventos..." aria-label="Buscar eventos" />
+          <i class="pi pi-search" aria-hidden="true"></i>
+        </div>
+        <div class="mobile-header__week" role="tablist" aria-label="Próximos 7 dias">
+          <button class="pill"
+                  *ngFor="let d of mobileWeekDates"
+                  role="tab"
+                  [class.active]="isSameDay(d, month)"
+                  (click)="onMobileSelectDay(d)"
+                  [attr.aria-selected]="isSameDay(d, month)"
+                  [attr.aria-label]="(d | date:'EEEE, dd/MM')">
+            <div class="pill__dow">{{ d | date:'EEE' }}</div>
+            <div class="pill__day">{{ d | date:'d' }}</div>
+            <span *ngIf="eventsCountFor(d) > 0" class="pill__badge" [attr.aria-label]="eventsCountFor(d) + ' eventos'">{{ eventsCountFor(d) }}</span>
+          </button>
+        </div>
+      </div>
+    </ng-container>
+    <ng-template #desktopHeader>
+      <agenda-header
+        (changeMonth)="onHeaderChangeMonth($event)"
+        (changeView)="onHeaderChangeView($event)"
+        (openCreate)="onOpenModalEvento()"
+      />
+    </ng-template>
+  </header>
+
+  <main class="schedule__content">
+    <ng-container [ngSwitch]="view">
+      <agenda-week-view
+        *ngSwitchCase="'week'"
+        [monthWeekDays]="monthWeekDays"
+        [agendaList]="filteredAgendaList"
+      />
+      <agenda-month-view
+        *ngSwitchCase="'month'"
+        [agendaList]="filteredAgendaList"
+        [month]="month"
+        (selectDay)="onMonthSelectDay($event)"
+      />
+      <agenda-day-view
+        *ngSwitchCase="'day'"
+        [agendaList]="filteredAgendaList"
+        [day]="month"
+      />
+    </ng-container>
+  </main>
+</div>
+
+<app-modal-event #modalEvent (setEvento)="submitEvento($event)"></app-modal-event>
+<!-- Backdrop mobile quando sidebar aberta -->
+<div class="sidebar-backdrop" *ngIf="isMobile && sidebarOpen" (click)="closeSidebar()" aria-hidden="true"></div>
+<!-- Botão flutuante para novo evento -->
+<button *ngIf="isMobile" pButton class="fab" icon="pi pi-plus" label="Novo Evento" (click)="onOpenModalEvento()"></button>

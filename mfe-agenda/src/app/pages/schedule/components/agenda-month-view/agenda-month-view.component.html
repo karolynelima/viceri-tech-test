@@ -1,0 +1,22 @@
+<div class="month-grid">
+  <!-- Cabeçalho dos dias da semana -->
+  <div class="dow" *ngFor="let wd of weekDays">{{ wd }}</div>
+  <!-- Células do mês alinhadas -->
+  <div
+    class="day"
+    *ngFor="let cell of monthCells; let i = index"
+    [class.out-month]="!cell.inMonth"
+    [class.today]="cell.isToday"
+    (click)="onSelectCell(cell)"
+    [attr.tabindex]="cell.inMonth && cell.dayNumber ? 0 : -1"
+    [attr.role]="cell.inMonth && cell.dayNumber ? 'button' : null"
+    [attr.aria-label]="ariaLabelForCell(cell)"
+    (keydown.enter)="onSelectCell(cell)"
+    (keydown.space)="onSelectCell(cell)"
+  >
+    <div class="day__number" *ngIf="cell.dayNumber">{{ cell.dayNumber }}</div>
+    <div class="day__events" *ngIf="cell.inMonth && cell.dayNumber">
+      <div class="pill" *ngFor="let ev of eventsForCell(cell)">{{ ev.titulo }}</div>
+    </div>
+  </div>
+</div>

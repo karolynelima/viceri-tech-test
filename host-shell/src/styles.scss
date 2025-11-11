@@ -1,0 +1,119 @@
+@import "primeicons/primeicons.css";
+
+/* ========================================
+   VARIÁVEIS GLOBAIS DO PROJETO
+   ======================================== */
+
+:root {
+  --app-bg-gradient: linear-gradient(135deg, #f5f3ff 0%, #ffe9f0 100%);
+  --color-primary: #8b6cff;
+  --color-primary-dark: #7a5ae8;
+  --color-error: #ef4444;
+  --color-text: #1f2937;
+  --color-text-light: #6b7280;
+  --color-border: #e5e7eb;
+  --color-bg-light: #f9fafb;
+	--card-bg: #ffffff;
+	--primary-gradient: linear-gradient(90deg, #8b6cff 0%, #b08bff 100%);
+	--accent-violet-light: #e9e6ff;
+	--accent-pink-light: #ffe9f0;
+	/* Largura máxima padronizada para header e conteúdo */
+	--layout-max-width: 1400px;
+	--layout-side-padding: 1.5rem;
+}
+
+/* Overrides rápidos para forçar tema claro enquanto ajustamos o tema oficial */
+:root {
+	--app-bg: #ffffff;
+	--app-text: #111827; /* cinza-escuro */
+	/* --card-bg já definido acima */
+	--muted: #6b7280;
+	--p-inputgroup-addon-background: #ffffff;
+	--p-inputgroup-addon-border-color: #e5e7eb;
+}
+
+/* Background global com gradiente */
+html, body {
+	background: var(--app-bg-gradient) !important;
+	color: var(--app-text) !important;
+	margin: 0;
+	padding: 0;
+	min-height: 100vh;
+}
+
+/* Empurra o conteúdo para baixo do header fixo do host */
+body { padding-top: var(--app-header-height, 72px); }
+
+/* Força o esquema de cores LIGHT globalmente (ignora prefers-color-scheme: dark) */
+:root, html, body { color-scheme: light !important; }
+@media (prefers-color-scheme: dark) {
+  :root, html, body { color-scheme: light !important; }
+}
+
+/* Forçar fundo claro em componentes PrimeNG comuns */
+.p-card, .p-panel, .p-tieredmenu, .p-menubar, .p-dataview, .p-chart, .p-table, .p-dialog, .p-fieldset, .p-panel .p-panel-content {
+	background: var(--card-bg) !important;
+	color: var(--app-text) !important;
+	border-color: rgba(0,0,0,0.06) !important;
+}
+
+.p-menubar {
+	background: #f8fafc !important;
+	color: var(--app-text) !important;
+}
+
+.p-inputgroup-addon {
+	background: white !important;
+	border-color: var(--color-border) !important;
+}
+
+.p-inputgroup-addon,
+.p-inputgroup-addon button {
+	background-color: white !important;
+	background: white !important;
+}
+
+.p-inputgroup-addon button,
+.p-inputgroup-addon .p-button {
+	background: white !important;
+	background-color: white !important;
+}
+
+/* Algumas classes de tema escuro usadas pelo preset Aura */
+[class*="surface"], .surface-200, .surface-900, .surface-950 {
+	background: transparent !important;
+}
+
+/* Botões e textos */
+.p-button {
+	background: white !important;
+	color: var(--app-text) !important;
+	border-color: var(--color-border) !important;
+}
+
+.p-button .p-button-label {
+	color: var(--app-text) !important;
+}
+
+/* Containers de gráficos e blocos de info */
+.chart-container, .p-chart, .p-chart-container, .info-block, .home-container, .hero-section {
+	background: transparent !important;
+	color: var(--app-text) !important;
+}
+
+/* Ajuste final para sombras sutis */
+.p-card, .p-panel { box-shadow: 0 1px 2px rgba(16,24,40,0.04) !important; }
+
+/* Container global para páginas no desktop, alinhado à largura do header */
+.app-container {
+	width: 100%;
+	max-width: var(--layout-max-width);
+	margin: 0 auto;
+	padding-left: var(--layout-side-padding);
+	padding-right: var(--layout-side-padding);
+	min-height: calc(100vh - var(--app-header-height, 72px));
+}
+
+
+
+

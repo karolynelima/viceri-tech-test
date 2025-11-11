@@ -1,0 +1,13 @@
+<div class="day-view" aria-label="Agenda do dia">
+  <div class="day-view__header" id="day-title">{{ dayLabel }}</div>
+  <div class="day-view__list" role="list" aria-labelledby="day-title">
+    <div class="row" *ngFor="let h of hours" role="listitem">
+      <div class="row__hour">{{ h }}:00</div>
+      <div class="row__content">
+        <agenda-event-card *ngIf="eventAt(h) as ev" [evento]="ev" />
+        <!-- <div *ngIf="showNowLine && currentHour === h" class="now-line" aria-hidden="true"></div> -->
+      </div>
+    </div>
+  </div>
+
+</div>

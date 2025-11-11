@@ -1,0 +1,5 @@
+<div class="evt-card" *ngIf="evento">
+  <div class="evt-card__title">{{ evento.titulo }}</div>
+  <div class="evt-card__subject" *ngIf="evento.assunto">{{ evento.assunto }}</div>
+  <div class="evt-card__time">{{ evento.hora }}:00</div>
+</div>

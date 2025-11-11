@@ -1,0 +1,51 @@
+/* Responsividade e layout para o formulário de pessoa */
+
+.people-form-wrapper {
+	display: flex;
+	flex-direction: column;
+	gap: 1.5rem;
+}
+
+.people-form-grid {
+	display: flex;
+	flex-direction: row;
+	gap: 2rem;
+	align-items: flex-start;
+}
+
+@media (max-width: 1024px) {
+	.people-form-grid { flex-direction: column; }
+}
+
+@media (max-width: 640px) {
+	.people-form-grid { gap: 1.25rem; }
+	.people-form-wrapper { padding: 0 0.75rem; }
+}
+
+/* Ajuste cartão para ocupar largura total em mobile */
+app-people-card { width: 100%; display:block; }
+
+/* Stepper spacing improvements */
+p-stepper { --stepper-gap: 1rem; }
+
+/* Header card styling */
+.page-header-card {
+	background: var(--card-bg);
+	border: 1px solid var(--color-border);
+	border-radius: 12px;
+	padding: 1rem 1.25rem;
+	box-shadow: 0 1px 2px rgba(16,24,40,0.04);
+}
+.page-header-card__text h1 { margin:0; font-size:1.25rem; font-weight:800; color:#111827; }
+.page-header-card__text .subtitle { margin:.25rem 0 0; color:#6b7280; font-size:.9rem; }
+
+/* Ações dos passos: alinhamento consistente */
+.form-actions {
+	display: flex;
+	gap: .75rem;
+	padding: 1rem; /* igual ao padding p-4 do <form> para alinhar horizontalmente */
+	padding-top: 1rem; /* garante espaçamento superior consistente */
+}
+.form-actions--end { justify-content: flex-end; }
+.form-actions--between { justify-content: space-between; }
+

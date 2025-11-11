@@ -1,0 +1,19 @@
+<p-dialog header="Novo Evento"
+    [modal]="true"
+    [visible]="visibleSig()"
+    (visibleChange)="visibleSig.set($event)"
+    [style]="{ width: '40rem' }"
+    (onHide)="close()"
+>
+
+     <app-event-form
+     #formEvent
+     ></app-event-form>
+
+        <div class="flex justify-end gap-2">
+            <p-button label="Cancelar" severity="secondary" (onClick)="close()" />
+            <p-button label="Salvar" (onClick)="submitForm()"  />
+        </div>
+</p-dialog>
+
+

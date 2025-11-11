@@ -1,0 +1,88 @@
+<div class="w-full p-10">
+  <div class="page-header-card">
+    <div class="page-header-card__text">
+      <h1>Cadastro de Pessoa</h1>
+      <p class="subtitle">Preencha os dados em etapas. As informações aparecem no cartão ao lado.</p>
+    </div>
+  </div>
+
+  <p-stepper [value]="formState.stepSig()" class="w-full">
+    <p-step-list>
+      <p-step [value]="1">Dados Cadastrais</p-step>
+      <p-step [value]="2">Dados de Contato</p-step>
+      <p-step [value]="3">Dados de Endereço</p-step>
+    </p-step-list>
+
+    <div class="flex flex-col justify-between md:flex-row gap-6 mt-4">
+      <div class="lg:w-2/5 w-full">
+        <app-people-card [person]="formState.personSig()"></app-people-card>
+      </div>
+
+      <div class="lg:w-3/5 w-full">
+        <p-step-panels>
+          <p-step-panel [value]="1">
+            <ng-template #content let-activateCallback="activateCallback">
+              <div class="flex flex-col">
+                <app-people-form-segment segment="gerais" #formGerais></app-people-form-segment>
+                <div class="form-actions form-actions--end">
+                  <p-button
+                    label="Próximo"
+                    icon="pi pi-arrow-right"
+                    iconPos="right"
+                    (click)="onAdvance(2, activateCallback)"
+                  />
+                </div>
+              </div>
+            </ng-template>
+          </p-step-panel>
+
+          <p-step-panel [value]="2">
+            <ng-template #content let-activateCallback="activateCallback">
+              <div class="flex flex-col">
+                <app-people-form-segment segment="contato" #formContato></app-people-form-segment>
+              </div>
+              <div class="form-actions form-actions--between">
+                <p-button
+                  label="Voltar"
+                  severity="secondary"
+                  icon="pi pi-arrow-left"
+                  (click)="goTo(1, activateCallback)"
+                />
+                <p-button
+                  label="Próximo"
+                  icon="pi pi-arrow-right"
+                  iconPos="right"
+                  (click)="onAdvance(3, activateCallback)"
+                />
+              </div>
+            </ng-template>
+          </p-step-panel>
+
+          <p-step-panel [value]="3">
+            <ng-template #content let-activateCallback="activateCallback">
+              <div class="flex flex-col">
+                <app-people-form-segment segment="endereco" #formEndereco></app-people-form-segment>
+              </div>
+              <div class="form-actions form-actions--between">
+                <p-button
+                  label="Voltar"
+                  icon="pi pi-arrow-left"
+                  iconPos="right"
+                  (click)="goTo(2, activateCallback)"
+                />
+                <p-button
+                  label="Cadastrar pessoa"
+                  raised="true"
+                  icon="pi pi-check"
+                  severity="success"
+                  iconPos="right"
+                  (click)="updateListState()"
+                />
+              </div>
+            </ng-template>
+          </p-step-panel>
+        </p-step-panels>
+      </div>
+    </div>
+  </p-stepper>
+</div>

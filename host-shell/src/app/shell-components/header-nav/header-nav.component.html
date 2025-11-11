@@ -1,0 +1,58 @@
+<header class="app-header">
+  <nav class="navbar-container">
+    <!-- Logo/Brand -->
+    <div class="navbar-brand">
+      <span class="brand-icon">SigaeLite</span>
+    </div>
+
+    <!-- DESKTOP: Menu Desktop visible -->
+    @if (!isMobile) {
+      <ul class="navbar-menu navbar-menu--desktop">
+        @for (item of navItems; track $index) {
+          <li class="menu-item">
+            <a [routerLink]="item.route" class="menu-link">
+              <span [class]="item.icon" class="menu-icon"></span>
+              <span class="menu-label">{{ item.label }}</span>
+            </a>
+          </li>
+        }
+      </ul>
+    }
+
+    <!-- MOBILE: Hamburger Menu -->
+    @if (isMobile) {
+      <button
+        class="hamburger"
+        (click)="toggleMenu()"
+        [attr.aria-expanded]="isMenuOpen"
+        [attr.aria-label]="'Menu de navegação'">
+        <span class="hamburger-line" [class.active]="isMenuOpen"></span>
+        <span class="hamburger-line" [class.active]="isMenuOpen"></span>
+        <span class="hamburger-line" [class.active]="isMenuOpen"></span>
+      </button>
+
+      <!-- MOBILE: Menu Dropdown -->
+      <ul class="navbar-menu navbar-menu--mobile" [class.active]="isMenuOpen">
+        @for (item of navItems; track $index) {
+          <li class="menu-item">
+            <a [routerLink]="item.route" class="menu-link" (click)="closeMenu()">
+              <span [class]="item.icon" class="menu-icon"></span>
+              <span class="menu-label">{{ item.label }}</span>
+            </a>
+          </li>
+        }
+        <!-- MOBILE: Botão Entrar no menu como link -->
+        <li class="menu-item menu-item--action">
+          <button class="btn-primary btn-primary--mobile" (click)="navigateToLogin()">Entrar</button>
+        </li>
+      </ul>
+    }
+
+    <!-- DESKTOP ONLY: Botões à direita -->
+    @if (!isMobile) {
+      <div class="navbar-actions">
+        <button class="btn-primary" (click)="navigateToLogin()">Entrar</button>
+      </div>
+    }
+  </nav>
+</header>

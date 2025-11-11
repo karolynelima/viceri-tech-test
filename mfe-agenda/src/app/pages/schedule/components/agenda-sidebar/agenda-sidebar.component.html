@@ -1,0 +1,27 @@
+<div class="sidebar">
+  <p-datePicker
+    class="w-full mb-3 sidebar-datepicker"
+    [inline]="true"
+    [(ngModel)]="selectedDate"
+    (onSelect)="onDateSelect($event)"
+    [showOtherMonths]="true"
+    [selectOtherMonths]="true"
+    [touchUI]="false"
+    [showWeek]="false"
+    aria-label="Selecionar data"
+  />
+
+  <p-panel header="Hoje" styleClass="mb-2" [toggleable]="false">
+    <ul class="evt-list">
+      <li *ngFor="let item of todayEvents" class="evt">{{ item }}</li>
+      <li *ngIf="!todayEvents.length" class="muted">Sem eventos</li>
+    </ul>
+  </p-panel>
+
+  <p-panel header="Amanhã" styleClass="mb-2" [toggleable]="false">
+    <ul class="evt-list">
+      <li *ngFor="let item of tomorrowEvents" class="evt">{{ item }}</li>
+      <li *ngIf="!tomorrowEvents.length" class="muted">Sem eventos</li>
+    </ul>
+  </p-panel>
+</div>

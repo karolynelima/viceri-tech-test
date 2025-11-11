@@ -1,0 +1,20 @@
+<div class="people-list-page">
+  <app-shared-page-header-host
+    title="Pessoas"
+    subtitle="Cadastro e controle de pessoas do projeto"
+    [searchTerm]="searchTerm"
+    (searchChange)="onSearchChange($event)"
+    (primary)="onAddPerson()"
+    primaryLabel="Adicionar"
+    primaryIcon="pi pi-plus"
+    primarySeverity="primary"
+  />
+
+  <app-people-table
+    [tableCaption]="'Lista de Pessoas cadastradas'"
+    [tableCols]="tableCols"
+    [tableData]="filteredTableData"
+    (edit)="onEdit($event)"
+    (remove)="onRemove($event)"
+  ></app-people-table>
+</div>

@@ -1,0 +1,118 @@
+<div class="login-container" [class.login-container--desktop]="isDesktop">
+  <div class="login-card" [class.login-card--desktop]="isDesktop">
+    <!-- Header -->
+    <div class="login-header">
+      <h1 class="login-title">Bem-vindo(a)</h1>
+      <p class="login-subtitle">Acesse sua conta para continuar</p>
+    </div>
+
+    <!-- Form -->
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="login-form">
+      <!-- Email Field -->
+      <div class="form-group">
+        <label for="email" class="form-label">E-mail</label>
+        <input
+          id="email"
+          type="email"
+          formControlName="email"
+          class="form-input"
+          [class.form-input--error]="isEmailInvalid"
+          placeholder="seu@email.com"
+          autocomplete="off"
+        />
+        @if (isEmailInvalid) {
+          <small class="form-error">{{ getEmailErrorMessage() }}</small>
+        }
+      </div>
+
+      <!-- Password Field -->
+      <div class="form-group">
+        <div class="form-label-container">
+          <label for="password" class="form-label">Senha</label>
+        </div>
+        <div class="password-input-wrapper">
+          <input
+            id="password"
+            type="password"
+            [type]="showPassword ? 'text' : 'password'"
+            formControlName="password"
+            class="form-input"
+            [class.form-input--error]="isPasswordInvalid"
+            placeholder="••••••••"
+            autocomplete="off"
+          />
+          <button
+            type="button"
+            class="password-toggle-btn"
+            (click)="togglePasswordVisibility()"
+            [attr.aria-label]="showPassword ? 'Ocultar senha' : 'Mostrar senha'"
+          >
+            <app-password-visibility-icon [isVisible]="showPassword"></app-password-visibility-icon>
+          </button>
+        </div>
+        @if (isPasswordInvalid) {
+          <small class="form-error">{{ getPasswordErrorMessage() }}</small>
+        }
+      </div>
+
+      <!-- Remember Me & Forgot Password -->
+      <div class="form-footer">
+        <label class="remember-me">
+          <input
+            type="checkbox"
+            [(ngModel)]="rememberMe"
+            [ngModelOptions]="{ standalone: true }"
+            class="remember-me-checkbox"
+          />
+          <span>Lembrar-me nesta sessão</span>
+        </label>
+        <button
+          type="button"
+          class="forgot-password-link"
+          (click)="onForgotPassword()"
+        >
+          Esqueci a senha?
+        </button>
+      </div>
+
+      <!-- reCAPTCHA v2 (apenas visual, sem validação) -->
+      <div class="form-group">
+        <label class="form-label">Confirme que você não é um robô</label>
+        <div class="recaptcha-wrapper">
+          <div #recaptchaElem class="g-recaptcha" [attr.data-sitekey]="recaptchaSiteKey"></div>
+        </div>
+      </div>
+
+      <!-- Login Button -->
+      <button
+        type="submit"
+        class="btn btn-primary btn-lg"
+        [disabled]="isLoading || loginForm.invalid"
+      >
+        @if (isLoading) {
+          <span class="spinner"></span>
+          Entrando...
+        } @else {
+          Entrar
+        }
+      </button>
+      <!-- Divider -->
+      <div class="divider">
+        <span>OU</span>
+      </div>
+
+      <!-- Google Login -->
+      <button type="button" class="btn btn-google" (click)="onGoogleLogin()">
+        <app-google-icon></app-google-icon>
+        Continuar com Google
+      </button>
+      <!-- Sign Up Link -->
+      <p class="signup-prompt">
+        Não tem uma conta?
+        <a href="#" class="signup-link">Cadastre-se</a>
+      </p>
+    </form>
+
+
+  </div>
+</div>

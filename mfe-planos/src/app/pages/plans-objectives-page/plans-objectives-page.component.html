@@ -1,0 +1,72 @@
+<div class="w-full p-10">
+  <div class="page-header-card">
+    <div class="page-header-card__text">
+      <h1>Cadastro de Plano de Ação</h1>
+      <p class="subtitle">Preencha os dados em etapas. As informações aparecem no cartão ao lado.</p>
+    </div>
+  </div>
+
+  <p-stepper [value]="activeStep" class="w-full">
+    <div class="flex flex-col justify-between md:flex-row gap-6 mt-4">
+      <!-- Coluna da Esquerda: Card de Resumo -->
+      <div class="lg:w-2/5 w-full">
+        <app-plan-card [plan]="plan"></app-plan-card>
+      </div>
+
+      <!-- Coluna da Direita: Formulários -->
+      <div class="lg:w-3/5 w-full">
+        <p-step-list>
+          <p-step [value]="0">Informação geral</p-step>
+          <p-step [value]="1">Cadastro de problemas</p-step>
+          <p-step [value]="2">Cadastro de ações</p-step>
+        </p-step-list>
+
+        <p-step-panels>
+          <p-step-panel [value]="0">
+            <ng-template pTemplate="content" let-activateCallback="activateCallback">
+              <div class="flex flex-col">
+                <app-objective-info-container></app-objective-info-container>
+                <div class="flex pt-4 justify-end">
+                  <p-button label="Próximo" icon="pi pi-arrow-right" iconPos="right" (onClick)="activateCallback(1)" />
+                </div>
+              </div>
+            </ng-template>
+          </p-step-panel>
+
+          <p-step-panel [value]="1">
+            <ng-template pTemplate="content" let-activateCallback="activateCallback">
+              <div class="flex flex-col">
+                <app-objective-problems-container></app-objective-problems-container>
+              </div>
+              <div class="flex pt-4 justify-between">
+                <p-button label="Voltar" severity="secondary" icon="pi pi-arrow-left" (onClick)="activateCallback(0)" />
+                <p-button label="Próximo" icon="pi pi-arrow-right" iconPos="right" (onClick)="activateCallback(2)" />
+              </div>
+            </ng-template>
+          </p-step-panel>
+
+          <p-step-panel [value]="2">
+            <ng-template pTemplate="content" let-activateCallback="activateCallback">
+              <div class="flex flex-col">
+                <app-objective-actions-container></app-objective-actions-container>
+              </div>
+              <div class="flex pt-4 justify-between">
+                <p-button label="Voltar" severity="secondary" icon="pi pi-arrow-left" (onClick)="activateCallback(1)" />
+                <p-button
+                  label="Cadastrar Plano"
+                  [raised]="true"
+                  icon="pi pi-check"
+                  severity="success"
+                  iconPos="right"
+                  (onClick)="submitPlano()"
+                />
+              </div>
+            </ng-template>
+          </p-step-panel>
+        </p-step-panels>
+      </div>
+    </div>
+  </p-stepper>
+</div>
+
+<p-toast position="center" key="plano-cadastro-toast" />

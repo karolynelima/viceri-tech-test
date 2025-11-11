@@ -1,0 +1,56 @@
+<div class="people-table-wrapper">
+  <div class="table-header">
+    <h2 class="caption">{{ tableCaption }}</h2>
+    <ng-content select="[table-actions]"></ng-content>
+  </div>
+  <p-table
+    [value]="tableData"
+    responsiveLayout="scroll"
+    class="people-table"
+    [tableStyle]="{ 'min-width': '64rem' }"
+    [paginator]="paginator"
+    [rows]="rows"
+    [rowsPerPageOptions]="rowsPerPageOptions"
+    [showCurrentPageReport]="true"
+    currentPageReportTemplate="{first}-{last} de {totalRecords}"
+  >
+    <ng-template pTemplate="header">
+      <tr>
+        <th *ngFor="let col of tableCols">{{ col.header }}</th>
+        <th class="actions-col">Ações</th>
+      </tr>
+    </ng-template>
+    <ng-template pTemplate="body" let-row>
+      <tr>
+        <td *ngFor="let col of tableCols">
+          {{ row[col.field] || (col.field === 'endereco' ? row.getEnderecoFormatado?.() : '') }}
+        </td>
+        <td class="actions">
+          <button
+            pButton
+            icon="pi pi-pencil"
+            class="p-button-text p-button-sm"
+            (click)="edit.emit(row)"
+            pTooltip="Editar"
+            tooltipPosition="top"
+          ></button>
+          <button
+            pButton
+            icon="pi pi-trash"
+            class="p-button-text p-button-danger p-button-sm"
+            (click)="remove.emit(row)"
+            pTooltip="Excluir"
+            tooltipPosition="top"
+          ></button>
+        </td>
+      </tr>
+    </ng-template>
+    <ng-template pTemplate="emptymessage">
+      <tr>
+        <td [attr.colspan]="tableCols.length + 1">
+          Nenhum registro encontrado.
+        </td>
+      </tr>
+    </ng-template>
+  </p-table>
+</div>

@@ -1,0 +1,21 @@
+@import "primeicons/primeicons.css";
+
+/* Forçar visual claro para mfe-shared enquanto usamos Aura com overrides */
+:root {
+	--app-bg: #ffffff;
+	--app-text: #111827;
+	--card-bg: #ffffff;
+}
+
+html, body {
+	background: var(--app-bg) !important;
+	color: var(--app-text) !important;
+}
+
+/* Forçar esquema claro neste MFE utilitário */
+:root, html, body { color-scheme: light !important; }
+
+.p-card, .p-panel, .p-menubar, .p-dataview, .p-chart, .p-table { background: var(--card-bg) !important; color: var(--app-text) !important; }
+
+.p-menubar { background: #f8fafc !important; color: var(--app-text) !important; }
+
